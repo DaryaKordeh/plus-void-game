@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Log in — ARTISAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+  .auth-wrap{
+    min-height:62vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 0;
+    position:relative;
+  }
+
+  .auth-card{
+    width:min(420px, 100%);
+    padding:44px 38px 38px;
+    position:relative;
+    background:var(--void-soft);
+  }
+  .auth-card .gem-frame-inner{
+    position:absolute; inset:0;
+  }
+
+  .auth-head{ text-align:center; margin-bottom:30px }
+  .auth-head .gem-mark{
+    width:26px; height:26px;
+    margin:0 auto 16px;
+    background:linear-gradient(135deg, var(--gold-light), var(--amethyst));
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    animation: gem-spin 7s linear infinite;
+    box-shadow:0 0 22px rgba(216,179,74,0.45);
+  }
+  .auth-head h1{
+    font-family:"Cinzel", serif;
+    font-size:24px;
+    margin:0 0 8px;
+    color:var(--pearl);
+    letter-spacing:.03em;
+  }
+  .auth-head p{ margin:0; font-size:13.5px; color:var(--muted) }
+
+  .field{ margin-bottom:18px }
+  .field label{
+    display:block;
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .field input{
+    width:100%;
+    padding:13px 14px;
+    background:var(--void);
+    border:1px solid var(--void-line);
+    border-radius:10px;
+    color:var(--pearl);
+    font-family:"Poppins", sans-serif;
+    font-size:14px;
+    transition:border-color .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .field input::placeholder{ color:#6f6280 }
+  .field input:focus{
+    outline:none;
+    border-color:var(--amethyst);
+    box-shadow:0 0 0 3px rgba(168,110,224,0.22);
+  }
+
+  .row-between{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:26px;
+  }
+  .row-between a{ color:var(--gold-light); text-decoration:none }
+  .row-between a:hover{ text-decoration:underline }
+  .remember{ display:flex; align-items:center; gap:8px }
+  .remember input{ accent-color:var(--amethyst) }
+
+  .cta.full{ width:100%; justify-content:center }
+
+  .divider-or{
+    display:flex; align-items:center; gap:12px;
+    margin:26px 0;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .divider-or::before, .divider-or::after{
+    content:""; flex:1; height:1px; background:var(--void-line);
+  }
+
+  .socials-auth{ display:flex; gap:10px }
+  .socials-auth button{
+    flex:1;
+    padding:11px;
+    border-radius:10px;
+    border:1px solid var(--void-line);
+    background:transparent;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    transition:all .2s var(--ease);
+  }
+  .socials-auth button:hover{
+    border-color:var(--gold);
+    color:var(--pearl);
+    transform:translateY(-2px);
+  }
+
+  .auth-foot{
+    text-align:center;
+    margin-top:26px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .auth-foot a{ color:var(--gold-light); text-decoration:none; font-weight:600 }
+  .auth-foot a:hover{ text-decoration:underline }
+
+  .float-gem{
+    position:absolute;
+    width:14px; height:14px;
+    background:linear-gradient(135deg, var(--amethyst), var(--sapphire));
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    opacity:.6;
+    animation: medal-float 6s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="top">
+    <nav class="nav-left" aria-label="left navigation">
+      <a href="about.html">About</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+
+    <a class="logo" href="index.html"><span class="gem-mark" aria-hidden="true"></span>ARTISAN</a>
+
+    <nav class="nav-right" aria-label="right navigation">
+      <a href="blog.html">Blog</a>
+      <a href="contacts.html">Contacts</a>
+      <a href="login.html" class="btn-login" aria-current="page">Log in</a>
+    </nav>
+  </header>
+
+  <div class="auth-wrap">
+    <span class="sparkle" style="top:8%; left:12%; animation-delay:.3s"></span>
+    <span class="sparkle small" style="top:80%; left:16%; animation-delay:1.7s"></span>
+    <span class="sparkle" style="top:14%; left:86%; animation-delay:1s"></span>
+    <span class="sparkle small" style="top:76%; left:84%; animation-delay:2.4s"></span>
+
+    <div class="auth-card gem-frame">
+      <div class="auth-head">
+        <span class="gem-mark" aria-hidden="true"></span>
+        <h1>Welcome back</h1>
+        <p>Log in to your vault</p>
+      </div>
+
+      <form>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+
+        <div class="row-between">
+          <label class="remember"><input type="checkbox"> Remember me</label>
+          <a href="reset-password.html">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="cta full">Log in &nbsp;→</button>
+      </form>
+
+      <div class="divider-or">or continue with</div>
+
+      <div class="socials-auth">
+        <button type="button">Google</button>
+        <button type="button">Apple</button>
+      </div>
+
+      <div class="auth-foot">New to ARTISAN? <a href="get-started.html">Create an account</a></div>
+    </div>
+  </div>
+
+  <footer class="site">
+    <span>© 2026 ARTISAN. All rights reserved.</span>
+    <nav aria-label="footer navigation" style="display:flex; gap:18px;">
+      <a href="about.html">About</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="index.html">Home</a>
+    </nav>
+  </footer>
+</div>
+
+</body>
+</html>
