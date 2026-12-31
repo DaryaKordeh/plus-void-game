@@ -1,6 +1,6 @@
-VOID PULSE
+#VOID PULSE
 
-==========
+
 
 A 20-level dodge-and-collect arcade game that runs in the browser.
 
@@ -25,8 +25,6 @@ HOW TO RUN
 There's nothing to build. It's plain HTML, CSS, and JavaScript.
 
     git clone <this repo>
-
-
     cd void-pulse
 
 Then open index.html in a browser. Double-clicking it works fine.
@@ -45,15 +43,11 @@ CONTROLS
 
     Move         Mouse, finger (touch), or WASD / arrow keys
 
-
     Dash         Space, right-click, or the Dash button on screen
-
 
     Pause        P or Escape
 
-
     Restart      R (works while you're playing or after you die)
-
 
     Mute         M
 
@@ -85,18 +79,13 @@ Obstacles are:
 
     Bouncers     red circles that ping around the walls
 
-
     Chasers      they wake up after about a second and fly at you
-
 
     Orbiters     they circle a fixed point at their own radius (dashed ring
 
-
                  shows the path so you can plan)
 
-
     Sweepers     spinning arms attached to a hub. The hub is dangerous, the
-
 
                  arm is dangerous, the space between is not.
 
@@ -118,12 +107,9 @@ THE WORLDS
 
     Neon Grid      (levels 1-5)     learn the field
 
-
     Magenta Rift   (levels 6-10)    things start to circle
 
-
     Solar Flare    (levels 11-15)   blades enter
-
 
     Toxic Core     (levels 16-20)   everything at once
 
@@ -137,12 +123,9 @@ FILES
 
     index.html   markup, screens (menu / level select / result / pause)
 
-
     app.js       everything else — game loop, physics, level generation, audio
 
-
     style.css    layout and visuals; uses container query units so the HUD
-
 
                  scales with the stage instead of the viewport
 
@@ -204,30 +187,13 @@ If you want to fiddle:
 
     Level table        the LV array near the top of app.js. Each row is
 
-
                        [name, bouncers, chasers, orbiters, sweepers, speedMul]
-
-
-
-
 
     World names/hues   the WORLDS array
 
-
-
-
-
     Player speed        the SP constant in update() — 240 right now
 
-
-
-
-
     Dash                dashT (0.22s) and dashCD (1.5s) in dash()
-
-
-
-
 
     Player radius       P.r, currently 9
 
