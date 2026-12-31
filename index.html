@@ -1,219 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Home — ARTISAN</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<style>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link href="style.css" rel="stylesheet" />
+    <script src="app.js" defer></script>
+    <title>Void Pulse – a 20-level dodge-and-collect arcade game</title>
+    <meta
+      name="description"
+      content="Void Pulse: steer a spark of light through 20 hand-tuned levels. Collect shards, dodge the red, reach the gate."
+    />
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="c" width="960" height="600" aria-label="Game field"></canvas>
 
-  .hero{
-    display:grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap:48px;
-    align-items:center;
-    padding-top:40px;
-  }
-  .hero-left{ position:relative }
-
-  .meta-row{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    margin-bottom:26px;
-  }
-  .avatars{ display:flex }
-  .avatars .avatar{
-    width:38px; height:38px;
-    border-radius:50%;
-    border:2px solid var(--void);
-    margin-left:-10px;
-    display:flex; align-items:center; justify-content:center;
-    font-family:"Cinzel", serif;
-    font-size:12px; font-weight:600; color:#1a1220;
-    box-shadow:0 4px 14px rgba(0,0,0,0.35);
-  }
-  .avatars .avatar:first-child{ margin-left:0 }
-  .avatars .avatar:nth-child(1){ background:linear-gradient(135deg,var(--gold-light),var(--gold)) }
-  .avatars .avatar:nth-child(2){ background:linear-gradient(135deg,var(--amethyst),var(--sapphire)) }
-  .avatars .avatar:nth-child(3){ background:linear-gradient(135deg,var(--ruby),var(--amethyst)) }
-  .meta-text{ font-size:12.5px; color:var(--muted); font-weight:500; letter-spacing:.02em; line-height:1.5 }
-  .meta-text strong{ color:var(--pearl) }
-
-  .info-card{
-    margin-top:34px;
-    padding:18px 20px;
-    display:flex;
-    gap:16px;
-    align-items:center;
-    max-width:600px;
-  }
-  .info-card .thumb{
-    width:64px; height:64px; flex:0 0 64px;
-    background:conic-gradient(from 200deg, var(--amethyst), var(--sapphire), var(--gold), var(--ruby), var(--amethyst));
-    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
-    animation: gem-spin 10s linear infinite;
-  }
-  .info-card .desc{ font-size:13.5px; color:var(--muted);
-     line-height:1.5 }
-
-  .socials{ margin-top:12px; display:flex; gap:8px; flex-wrap:wrap }
-
-  .socials a{
-    text-decoration:none;
-    padding:7px 14px;
-    border-radius:999px;
-    border:1px solid var(--void-line);
-    color:var(--muted);
-    font-weight:600;
-    font-size:11.5px;
-    letter-spacing:.05em;
-    transition:all .2s var(--ease);
-  }
-  
-  .socials a:hover{
-    border-color:transparent;
-    background:linear-gradient(120deg, var(--amethyst), var(--sapphire));
-    color:#fff;
-    transform:translateY(-2px);
-  }
-
-  /* hero right: gem frame with generative "art" gradient inside */
-  .hero-right{ position:relative; display:flex; justify-content:center }
-  .hero-art{
-    width:100%;
-    aspect-ratio: 4/5;
-    position:relative;
-  }
-  .hero-art .canvas{
-    width:100%; height:100%;
-    background:
-      radial-gradient(circle at 25% 20%, rgba(238, 195, 78, 0.651), transparent 45%),
-      radial-gradient(circle at 75% 30%, rgba(168,110,224,0.6), transparent 50%),
-      radial-gradient(circle at 40% 80%, rgba(83, 124, 238, 0.61), transparent 50%),
-      radial-gradient(circle at 85% 85%, rgba(235, 75, 125, 0.685), transparent 45%),
-      linear-gradient(160deg, #1c1129, #120a1c);
-    background-size:180% 180%, 180% 180%, 180% 180%, 180% 180%, 100% 100%;
-    animation: art-drift 14s ease-in-out infinite;
-  }
-  @keyframes art-drift{
-    
-    0%,100%{ background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 0 0 }
-    50%{ background-position: 15% 15%, 85% 20%, 20% 85%, 80% 80%, 0 0 }
-  }
-
-  .badge-medal{
-    position:absolute;
-    right:-18px; bottom:32px;
-    width:104px; height:104px;
-    border-radius:50%;
-    background:radial-gradient(circle at 32% 30%, #2a1c3d, #150c20);
-    border:2px solid var(--gold);
-    box-shadow:0 18px 40px rgba(0,0,0,0.5), inset 0 0 18px rgba(216,179,74,0.25);
-    display:flex; align-items:center; justify-content:center;
-    text-align:center;
-    animation: medal-float 5s ease-in-out infinite;
-  }
-  @keyframes medal-float{
-    0%,100%{ transform:translateY(0) rotate(-6deg) }
-    50%{ transform:translateY(-10px) rotate(-2deg) }
-  }
-  .badge-medal span{
-    font-family:"Cinzel", serif;
-    font-size:11px;
-    letter-spacing:.1em;
-    color:var(--gold-light);
-    line-height:1.4;
-    text-transform:uppercase;
-  }
-
-  @media (max-width:980px){
-    .hero{ grid-template-columns:1fr; }
-    .hero-right{ order:-1 }
-    .hero-art{ aspect-ratio:16/10 }
-    .badge-medal{ right:6px; bottom:-14px }
-  }
-  @media (max-width:560px){
-    header.top{ flex-wrap:wrap; row-gap:12px; justify-content:center; text-align:center }
-    .nav-left, .nav-right{ font-size:12.5px; gap:14px }
-    .info-card{ flex-direction:column; align-items:flex-start }
-  }
-</style>
-</head>
-<body>
-
-<div class="page">
-  <header class="top">
-    <nav class="nav-left" aria-label="left navigation">
-      <a href="about.html">About</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="faq.html">FAQ</a>
-    </nav>
-
-    <a class="logo" href="index.html"><span class="gem-mark" aria-hidden="true"></span>ARTISAN</a>
-
-    <nav class="nav-right" aria-label="right navigation">
-      <a href="blog.html">Blog</a>
-      <a href="contacts.html">Contacts</a>
-      <a href="login.html" class="btn-login">Log in</a>
-    </nav>
-  </header>
-
-  <section class="hero" aria-labelledby="main-heading">
-    <div class="hero-left">
-      <div class="eyebrow">Est. for the digitally obsessed</div>
-      <h1 id="main-heading" class="headline">Build your<br>digital art<br>collection</h1>
-
-      <div class="meta-row">
-        <div class="avatars" aria-hidden="true">
-          <span class="avatar">A</span>
-          <span class="avatar">R</span>
-          <span class="avatar">T</span>
+      <div id="hud" aria-live="off">
+        <div class="hud-top">
+          <div class="hud-name">
+            <span id="hName">Level</span><small id="hWorld"></small>
+          </div>
+          <div class="hud-stats">
+            <span id="hShards">0/0<small>shards</small></span>
+            <span id="hTime">0.0<small>seconds</small></span>
+            <span id="hDeaths">0<small>falls</small></span>
+          </div>
         </div>
-        <div class="meta-text"><strong>150K+ artists</strong> already building their vaults</div>
-      </div>
-
-      <a class="cta" href="get-started.html">Get started &nbsp;→</a>
-
-      <div class="info-card panel" aria-hidden="false">
-        <div class="thumb" aria-hidden="true"></div>
-        <div>
-          <div class="desc">The comprehensive home for digital artists — tutorials, tools, and a gallery worth keeping.</div>
-          <div class="socials" role="group" aria-label="social links">
-            <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
-            <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
-            <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <div class="hud-bottom">
+          <div>
+            <em>Dash</em>
+            <div id="dashbar"><div id="dashfill"></div></div>
+          </div>
+          <div class="hud-btns">
+            <button class="chip" id="muteBtn" type="button">Sound on</button>
+            <button class="chip" id="pauseBtn" type="button">Pause</button>
+            <button class="chip" id="dashBtn" type="button">Dash</button>
           </div>
         </div>
       </div>
+      <div id="toast"></div>
+
+      <section class="screen on" id="menu">
+        <h1 class="title settle" aria-label="Void Pulse">
+          <span data-t="Void">Void</span><span data-t="Pulse">Pulse</span>
+        </h1>
+        <p class="tag">
+          You are a spark of light in a field of red. Gather every shard, then
+          slip through the gate. Twenty levels, four worlds.
+        </p>
+        <div class="row">
+          <button class="btn" id="playBtn" type="button">Play</button>
+          <button class="btn alt" id="lvBtn" type="button">Choose level</button>
+        </div>
+        <p class="how">
+          <b>Move</b> with the mouse, finger, or WASD / arrow keys.
+          <b>Dash</b> with Space or right-click: a short burst that passes
+          through red. It recharges in about a second and a half. The gate opens
+          once every shard is yours. Press P to pause, R to restart.
+        </p>
+      </section>
+
+      <section class="screen" id="levels">
+        <div class="lv-head">
+          <h2>Choose a level</h2>
+          <button class="chip" id="backBtn" type="button">Back</button>
+        </div>
+        <div id="worlds"></div>
+      </section>
+
+      <section class="screen" id="result">
+        <h2 id="rTitle">Level clear</h2>
+        <div id="rStars" aria-label="Star rating"></div>
+        <p id="rText"></p>
+        <div class="row">
+          <button class="btn" id="nextBtn" type="button">Next level</button>
+          <button class="btn alt" id="retryBtn" type="button">
+            Play again
+          </button>
+          <button class="btn alt" id="menuBtn" type="button">Levels</button>
+        </div>
+      </section>
+
+      <section class="screen" id="pause">
+        <h2>Paused</h2>
+        <div class="row">
+          <button class="btn" id="resumeBtn" type="button">Resume</button>
+          <button class="btn alt" id="quitBtn" type="button">Levels</button>
+        </div>
+      </section>
+      <div id="rot">Turn your phone sideways for more room to dodge.</div>
     </div>
-
-    <div class="hero-right">
-      <div class="hero-art gem-frame" role="img" aria-label="Generative featured artwork">
-        <div class="canvas"></div>
-        <span class="sparkle" style="top:14%; left:18%; animation-delay:.2s"></span>
-        <span class="sparkle small" style="top:62%; left:8%; animation-delay:1.4s"></span>
-        <span class="sparkle" style="top:30%; left:82%; animation-delay:.8s"></span>
-        <span class="sparkle small" style="top:78%; left:70%; animation-delay:2.1s"></span>
-      </div>
-      <div class="badge-medal" aria-hidden="true"><span>Darya<br>Edition</span></div>
-    </div>
-  </section>
-
-  <div class="divider" aria-hidden="true"><span class="stud"></span></div>
-
-  <footer class="site">
-    <span>© 2026 ARTISAN. All rights reserved.</span>
-    <nav aria-label="footer navigation" style="display:flex; gap:18px;">
-      <a href="about.html">About</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="login.html">Log in</a>
-    </nav>
-  </footer>
-</div>
-
-</body>
+  </body>
 </html>
